@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emberfall Vale</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2318241d'/%3E%3Cpath d='M12 4c3 4 5 7 4 11a4 4 0 0 1-8 0c-1-4 1-7 4-11Z' fill='%23ff8f26'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="stats-card" class="hud-card">
+      <div class="stat-row">
+        <div class="stat-head"><span>Health</span><span id="val-hp">100/100</span></div>
+        <div class="bar-track"><div id="bar-hp" class="bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-head"><span>Hunger</span><span id="val-hunger">100/100</span></div>
+        <div class="bar-track"><div id="bar-hunger" class="bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-head"><span>Stamina</span><span id="val-stamina">100/100</span></div>
+        <div class="bar-track"><div id="bar-stamina" class="bar-fill" style="width:100%"></div></div>
+      </div>
+      <div id="status-badges"></div>
+    </div>
+
+    <div id="clock-card" class="hud-card">
+      <span id="day-label">DAY 1</span>
+      <span id="phase-label" data-phase="day">DAY</span>
+      <span id="clock-label">06:30</span>
+    </div>
+
+    <div id="craft-panel" class="hud-card">
+      <div class="craft-header">
+        <button type="button" id="btn-craft-toggle">Craft [B] ▾</button>
+        <button type="button" id="btn-mute">Sound: On</button>
+      </div>
+      <div id="craft-list"></div>
+    </div>
+
+    <div id="build-hint" class="hud-card hidden"></div>
+    <div id="inventory-bar" class="hud-card"></div>
+
+    <div id="controls-tip" class="hud-card">
+      <b>WASD</b> Move &middot; <b>Shift</b> Sprint<br>
+      <b>Click / E</b> Gather &amp; Fight &middot; <b>F</b> Eat Berry<br>
+      <b>1-4</b> Craft/Build &middot; <b>P / Esc</b> Pause
+    </div>
+  </div>
+
+  <div id="screen-title" class="overlay">
+    <div class="modal">
+      <div class="emblem">Top-Down Wilderness Survival</div>
+      <h1>Emberfall Vale</h1>
+      <p class="tagline">
+        Forage the valley by daylight, raise walls, and kindle hearthfires before the Gloomhounds prowl out of the dark.
+      </p>
+      <div class="howto-grid">
+        <div class="howto-item">
+          <strong>Move &amp; Gather</strong>
+          WASD / Arrows to move, Shift to sprint. Aim with mouse and Click or press E to chop, mine, forage, and fight.
+        </div>
+        <div class="howto-item">
+          <strong>Craft &amp; Build (1-4)</strong>
+          1: Stone Axe &middot; 2: Campfire &middot; 3: Wooden Wall &middot; 4: Torch. Toggle recipes with B.
+        </div>
+        <div class="howto-item">
+          <strong>Survive the Night</strong>
+          Campfires repel Gloomhounds and slowly heal you when hunger is above half. Eat berries (F) to stay fed.
+        </div>
+        <div class="howto-item">
+          <strong>Pause &amp; Restart</strong>
+          Press P or Esc anytime to pause, or right-click to cancel structure placement.
+        </div>
+      </div>
+      <button type="button" id="btn-start" class="btn-primary">Start Expedition</button>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="overlay hidden">
+    <div class="modal">
+      <div class="emblem">Paused</div>
+      <h2>Emberfall Vale</h2>
+      <p class="tagline">The valley waits in stillness.</p>
+      <div>
+        <button type="button" id="btn-resume" class="btn-primary">Resume</button>
+        <button type="button" id="btn-pause-restart" class="btn-secondary">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-gameover" class="overlay hidden">
+    <div class="modal">
+      <div class="emblem">Expedition Fallen</div>
+      <h2>The Fire Fades</h2>
+      <div id="gameover-stats" class="stats-summary"></div>
+      <button type="button" id="btn-restart" class="btn-primary">Survive Again [R]</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
